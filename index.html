@@ -16089,5 +16089,160 @@ main #wifiGrid .wifi .reg{min-width:min(118px,100%);
  #wifiGrid .wifi .row .btn-ic svg{width:11px;height:11px}
 }
 </style>
+
+<style id="checklist-toi-uu-minh-khang-20261229">
+/* Checklist tối ưu đồng loạt (anh 29/12/2026) — Minh Khang:
+   khóa khung không tràn chữ trên mọi máy, nút sổ xuống và menu
+   một hàng (nền trong mờ, cần thì nới rộng menu thay vì rớt
+   dòng), giỏ hàng bung/di chuyển được, nút chân trang và mọi
+   nút không biến dạng, web + app không khoảng trắng bất hợp
+   lý, chữ thương hiệu VNPT / VinaPhone giữ đúng chuẩn. */
+html,body{overflow-x:clip;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video{max-width:100%}
+.wrap,.panel,.sim,.shopcard,.wifi,.citem,.cat,.tip,.step,.acc,.own-panel,.dash-card,.vapp-screen,.vapp-slot{min-width:0}
+p,li,small,.lead,.desc,.meta{text-wrap:pretty;overflow-wrap:break-word}
+h1,h2,h3,h4,.sec-title,.acc-h b{text-wrap:balance;overflow-wrap:break-word}
+/* Menu nền trong mờ, một hàng, không chồng chữ */
+header{background:rgba(255,255,255,.84)!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.hbar{flex-wrap:nowrap;min-width:0}
+.brand{flex:0 1 auto;min-width:0}
+.brand img{flex:0 0 auto;width:auto;object-fit:contain}
+.brand b,.brand small{white-space:nowrap;letter-spacing:.01em}
+header nav{flex-wrap:nowrap;white-space:nowrap;min-width:0}
+header nav a{flex:0 0 auto;white-space:nowrap}
+.cartbtn{flex:0 0 auto;white-space:nowrap}
+.tabs{background:rgba(255,255,255,.84)!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.tabs .tabs-in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.tabs .tab{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;gap:6px}
+.tabs .tab span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Nút sổ xuống: luôn một hàng, chữ không nhảy dòng */
+select,.quiz-sel,.vapp-card select,.vapp-book select{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:100%;min-width:0;line-height:1.25}
+.sort-row,.filters.sort-row{flex-wrap:nowrap;white-space:nowrap;min-width:0}
+.sort-row .lab{flex:0 0 auto;white-space:nowrap}
+.sort-row select{flex:1 1 auto;min-width:0}
+.searchbar{flex-wrap:nowrap;min-width:0}
+.searchbar input{min-width:0;text-overflow:ellipsis}
+.searchbar select,.searchbar button{flex:0 0 auto;white-space:nowrap}
+.quiz-sel-wrap{max-width:100%;min-width:0}
+.field select{width:100%}
+/* Mọi nút khóa một hàng, không co méo, trong/ngoài như nhau */
+.btn,.buy,.shopbuy,.detailbtn,.fchip,.opt,.mini,.zfloat,.adminbtn,
+.web-support-btn,.loc-actions a,.loc-actions button,.presets button,
+.internal-tabs a,.dash-nav a,.guide-go,.ph-cta-btns a,.ph-cta-btns button{
+ white-space:nowrap;flex-shrink:0;text-align:center}
+.fchip,.opt,.mini,.internal-tabs a,.dash-nav a{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sheet-f .btn{width:100%;min-width:0}
+.qty{flex:0 0 auto}
+.qty button{flex:0 0 auto}
+/* Thẻ/khung: chữ nằm trong khung, giá và số không vỡ hàng */
+.num,.price,.shopcard .pr,.wifi .p,.citem .p,.sum .total,.sheet-f .total{white-space:nowrap}
+.shopcard h3,.wifi h3,.citem h4,.cat b{overflow-wrap:break-word}
+.sim .packband b,.badge5g,.tag,.grp-selected,.do-type{white-space:nowrap}
+.grp-h{min-width:0}
+.hero-note{box-sizing:border-box;max-width:min(400px,calc(100% - 24px))}
+.chip{min-width:0}.chip b,.chip small{overflow-wrap:break-word}
+/* Chân trang: các nút một hàng ngay ngắn, không biến dạng */
+footer.foot-simple .foot-links{flex-wrap:nowrap;white-space:nowrap;max-width:100%}
+footer.foot-simple .foot-links a,footer.foot-simple .foot-links button{
+ flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;min-height:38px}
+footer.foot-simple .foot-copy{text-wrap:balance;max-width:100%}
+footer.foot-simple .foot-login{flex:0 0 auto;white-space:nowrap}
+footer.foot-simple .demo-intro-note{white-space:nowrap}
+/* Giỏ hàng: bung rộng được, kéo di chuyển được */
+.drawer{max-width:calc(100vw - 16px)}
+.drawer.cart-wide{width:min(600px,calc(100vw - 24px))!important}
+.drawer .sheet{max-height:calc(100dvh - 84px)}
+.drawer .sheet-h{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;gap:8px}
+.drawer .sheet-h:active{cursor:grabbing}
+.drawer .sheet-h b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-expand{flex:0 0 auto;border:0;background:var(--pale);width:32px;height:32px;border-radius:50%;font-weight:900;color:var(--blue);display:grid;place-items:center;font-size:15px;line-height:1}
+.cart-expand:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.crow .tx{min-width:0}.crow b,.crow small{overflow-wrap:break-word}
+/* Nội bộ + App: cùng khóa chữ/nút như mặt khách */
+.internal-tabs,.dash-actions,.btnrow,.dash-nav{flex-wrap:wrap}
+.internal-title a{white-space:nowrap}
+.internal-bar-top{background:rgba(255,255,255,.88)!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.mgmt-row .tx,.dash-order .do-main{min-width:0}
+.vapp-screen select,.vapp-slot select{white-space:nowrap;text-overflow:ellipsis}
+.vapp-screen button,.vapp-slot .btn{white-space:nowrap}
+@media(max-width:760px){
+ .brand b{font-size:clamp(12.5px,3.6vw,15px)}
+ .brand small{font-size:clamp(9.5px,2.7vw,11px)}
+ .cartbtn{font-size:clamp(11.5px,3.2vw,13.5px);padding:6px 10px}
+ .tabs .tabs-in{gap:5px;padding:8px 0}
+ .tabs .tab{flex-direction:column;gap:3px;min-height:52px;padding:6px 1px;font-size:clamp(10px,2.9vw,11.5px);border-radius:10px}
+ .tabs .tab .tic svg{width:20px;height:20px}
+ section{padding:30px 0 4px}
+ .btn,.buy,.shopbuy{font-size:clamp(12.5px,3.6vw,14.5px)}
+ footer.foot-simple .foot-links{gap:2px 6px;font-size:clamp(11px,3.2vw,12.5px)}
+ footer.foot-simple .foot-copy{font-size:clamp(11.5px,3.3vw,13px)}
+ .drawer{left:8px;right:8px;width:auto}
+ .drawer.cart-wide{left:8px;right:8px;width:auto!important}
+ .hero-note{max-width:calc(100% - 20px)}
+ .sort-row select{font-size:13px}
+}
+@media(max-width:380px){
+ .tabs .tab{font-size:9.5px;min-height:48px}
+ .brand img{height:32px}
+ footer.foot-simple .foot-links .fic{display:none}
+}
+</style>
+<script id="checklist-gio-hang-bung-keo-20261229">
+(function(){
+ var drawer=document.getElementById("cartDrawer");
+ if(!drawer)return;
+ var head=drawer.querySelector(".sheet-h");
+ var closeBtn=head?head.querySelector("[data-close-cart]"):null;
+ if(head&&!head.querySelector(".cart-expand")){
+  var ex=document.createElement("button");
+  ex.type="button";ex.className="cart-expand";
+  ex.textContent="⤢";ex.title="Bung rộng / thu gọn giỏ hàng";
+  ex.setAttribute("aria-label","Bung rộng hoặc thu gọn giỏ hàng");
+  ex.setAttribute("aria-pressed","false");
+  ex.addEventListener("click",function(e){
+   e.stopPropagation();
+   var wide=drawer.classList.toggle("cart-wide");
+   ex.setAttribute("aria-pressed",wide?"true":"false");
+   clamp();
+  });
+  head.insertBefore(ex,closeBtn);
+ }
+ function clamp(){
+  if(drawer.closest&&drawer.closest(".vapp-screen"))return;
+  var r=drawer.getBoundingClientRect();
+  if(!r.width)return;
+  var left=Math.min(Math.max(8,r.left),Math.max(8,window.innerWidth-r.width-8));
+  var top=Math.min(Math.max(8,r.top),Math.max(8,window.innerHeight-Math.min(r.height,window.innerHeight-16)-8));
+  if(drawer.style.left){drawer.style.left=left+"px";drawer.style.top=top+"px";drawer.style.right="auto";}
+ }
+ if(head){
+  head.addEventListener("dblclick",function(e){
+   if(e.target.closest("button"))return;
+   drawer.classList.toggle("cart-wide");clamp();
+  });
+  var drag=null;
+  head.addEventListener("pointerdown",function(e){
+   if(e.target.closest("button"))return;
+   if(drawer.closest&&drawer.closest(".vapp-screen"))return;
+   var r=drawer.getBoundingClientRect();
+   drag={x:e.clientX-r.left,y:e.clientY-r.top};
+   drawer.style.left=r.left+"px";drawer.style.top=r.top+"px";drawer.style.right="auto";
+   try{head.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  head.addEventListener("pointermove",function(e){
+   if(!drag)return;
+   var w=drawer.offsetWidth;
+   var left=Math.min(Math.max(8,e.clientX-drag.x),Math.max(8,window.innerWidth-w-8));
+   var top=Math.min(Math.max(8,e.clientY-drag.y),Math.max(8,window.innerHeight-64));
+   drawer.style.left=left+"px";drawer.style.top=top+"px";
+  });
+  function end(){drag=null;clamp();}
+  head.addEventListener("pointerup",end);
+  head.addEventListener("pointercancel",end);
+ }
+ window.addEventListener("resize",clamp);
+})();
+</script>
 </body>
 </html>
